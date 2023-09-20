@@ -4,6 +4,7 @@ This pseudocode outlines the process of capturing provenance information for bot
 
 def get_prov_value_change(tracker, dataframe_state: DataFrameState, extra_used_features: set = None)
     """
+    """
     Captures the provenance related to a change in the values of the DataFrame.
     The type of generated activity can be of two types:
     Value Transformation: generic case.
