@@ -1,6 +1,7 @@
 This pseudocode outlines the process of capturing provenance information for both Value Transformation and Imputation activities in a single iteration,  unlike the previous version. It identifies changes in dataframe values and distinguishes between imputed values and value transformations. Activities and relations are created to represent these changes in the provenance data.
 
 ```python
+
 def get_prov_value_change(tracker, dataframe_state: DataFrameState, extra_used_features: set = None)
     """
     Captures the provenance related to a change in the values of the DataFrame.
