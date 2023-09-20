@@ -1,5 +1,3 @@
-# How it works
-
 This section aims to provide a broad overview of how the DPDS tool functions.
 
 # Core
