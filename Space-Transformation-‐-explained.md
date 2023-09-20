@@ -1,5 +1,7 @@
 The following pseudocode describes how provenance is captured in relation to changes in the dimensionality of a dataframe, including various types of operations like feature selection, feature augmentation, instance drop, instance generation, dimensionality reduction, space augmentation, and space transformation:
 
+### Pseudocode
+
 ```python
 def get_prov_space_transformation(tracker, dataframe_state: DataFrameState,
                                   feature_mapping: dict = {}) -> None:
