@@ -10,9 +10,9 @@ Based on the aforementioned, a new object called `TrackedDataFrameMeta` has been
 
 The `ProvenanceTracker` object provides the `subscribe()` function, which allows for subscribing to either 1 or n dataframes for provenance tracking. After calling the subscribe function, the corresponding tracked dataframes (`TrackedDataFrame`) are returned, with nearly all methods inherited from `pd.DataFrame` encapsulated for provenance capture.
 
-## Data Structures
+# Data Structures
 
-### DataframeState
+## DataframeState
 Each tracked dataframe is associated with a DataframeState. The ProvenanceTracker stores, through a dictionary with the tracker_id as the key, all dataframes currently subscribed for provenance tracking.
 
 | Property                    | Description                                                                                                      |
@@ -29,7 +29,7 @@ Each tracked dataframe is associated with a DataframeState. The ProvenanceTracke
 
 The objects that involve hash signature calculation are used to understand how the dataframe has changed. They are calculated at the end of each provenance capture step. In particular, `hash_df_output_common_index` is useful for identifying renamed features, which would otherwise be captured incorrectly within a Space Transformation Activity.
 
-## The Wrapper Function
+# The Wrapper Function
 
 This following pseudocode outlines how the wrapper function within the `ProvenanceTracker` class is designed to capture provenance information for dataframe operations. It handles different scenarios, such as disabling provenance tracking, capturing changes, and handling specific operations like `merge` (join) and feature renaming. The wrap function is responsible for triggering provenance capture and managing the tracking of changes to dataframes.
 
