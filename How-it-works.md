@@ -61,15 +61,15 @@ As mentioned in the previous section, the wrapper function is responsible for ad
 
 | Function | Description | Explanation |
 |---|---|---|
-| *Feature Selection* | One or more features are removed. | [get_prov_space_transformation(...)](Space-Transformation-‐-explained) |
-| *Instance Drop* | One or more records are removed. | [get_prov_space_transformation(...)](Space-Transformation---explained) |
-| *Feature Augmentation* | One or more features are added. | [get_prov_space_transformation(...)](Space-Transformation---explained) |
-| *Instance Generation* | One or more records are added. | [get_prov_space_transformation(...)](Space-Transformation---explained) |
-| *Dimensionality Reduction* | Features and records are added/removed. The overall number of removed features and records is greater than those added. | [get_prov_space_transformation(...)](Space-Transformation---explained) |
-| *Space Augmentation* | Features and records are added/removed. The overall number of added features and records is greater than those removed. | [get_prov_space_transformation(...)](Space-Transformation---explained) |
-| *Space Transformation* | Features and records are added/removed. In this case, there can be a reduction in dimensionality for one axis and a space augmentation for the other. | [get_prov_space_transformation(...)](Space-transformation---explained) |
-| *Value Transformation* | The values of one or more features are transformed. | [get_prov_value_change(...)](Data-Transformation---explained) |
-| *Imputation* | Missing values in one or more features are filled with estimated values. | [get_prov_value_change(...)](Data-Transformation---explained) |
-| *Feature Rename* | One or more features are renamed. | [get_prov_feature_rename(...)](Data-Manipulation---explained) |
-| *Join* | Two datasets are combined based on a common attribute or key. | [get_prov_join(...)](Data-Combination---explained) |
-| *Cartesian Product* | Two datasets are combined resulting in a Cartesian product. | [get_prov_join(...)](Data-Combination---explained) |
+| *Feature Selection* | One or more features are removed. | [Space Transformation](Space-Transformation-‐-explained) |
+| *Instance Drop* | One or more records are removed. | [Space Transformation](Space-Transformation---explained) |
+| *Feature Augmentation* | One or more features are added. | [Space Transformation](Space-Transformation---explained) |
+| *Instance Generation* | One or more records are added. | [Space Transformation](Space-Transformation---explained) |
+| *Dimensionality Reduction* | Features and records are added/removed. The overall number of removed features and records is greater than those added. | [Space Transformation](Space-Transformation---explained) |
+| *Space Augmentation* | Features and records are added/removed. The overall number of added features and records is greater than those removed. | [Space Transformation](Space-Transformation---explained) |
+| *Space Transformation* | Features and records are added/removed. In this case, there can be a reduction in dimensionality for one axis and a space augmentation for the other. | [Space Transformation](Space-transformation---explained) |
+| *Value Transformation* | The values of one or more features are transformed. | [Data Transformation](Data-Transformation---explained) |
+| *Imputation* | Missing values in one or more features are filled with estimated values. | [Data Transformation](Data-Transformation---explained) |
+| *Feature Rename* | One or more features are renamed. | [Data Manipulation](Data-Manipulation---explained) |
+| *Join* | Two datasets are combined based on a common attribute or key. | [Data Combination](Data-Combination---explained) |
+| *Cartesian Product* | Two datasets are combined resulting in a Cartesian product. | [Data Combination](Data-Combination---explained) |
