@@ -34,111 +34,26 @@ The objects that involve hash signature calculation are used to understand how t
 
 This following pseudocode outlines how the wrapper function within the `ProvenanceTracker` class is designed to capture provenance information for dataframe operations. It handles different scenarios, such as disabling provenance tracking, capturing changes, and handling specific operations like `merge` (join) and feature renaming. The wrap function is responsible for triggering provenance capture and managing the tracking of changes to dataframes.
 
-```python
-def _wrapper_track_provenance(self, f, tracker_id: str):
-    """
-    Wrapper function for tracking provenance.
+## Pseudocode
 
-    This function acts as a wrapper for tracking provenance when a method of the TrackedDataFrame class is invoked.
-    It triggers the wrap function to capture the provenance.
-
-    :param f: The method or function to be wrapped for provenance tracking.
-    :param tracker_id: The unique identifier of the tracker associated with the DataFrame.
-    """
-
-    def wrap(*args, **kwargs):
-        
-        # Retrieve the dataframe state from the global collection using tracker_id
-        dataframe_state = self.global_state.dataframes_to_state[tracker_id]
-
-        # Proceed if the property f is callable (i.e., it's a function)
-        if callable(f):
-
-            calling_function = inspect.stack()[1].function
-
-            if f.__name__ == 'merge':
-                kwargs['indicator'] = True
-
-            result = f(*args, **kwargs)
-            
-            # Prevent recursive provenance capture
-            if hasattr(dataframe_state.df_input, calling_function):
-                return result
-
-            dataframe_state.df_output = result
-
-            # If the result is a dataframe, capture provenance.
-            if isinstance(result, pd.DataFrame) or result is None:
-
-                # In the case of an inplace operation or previously disabled provenance tracking
-                if result is None:
-                    dataframe_state.df_output = dataframe_state.df_input
-                    dataframe_state.df_input = dataframe_state.df_input_copy
-
-                if f.__name__ == '__setitem__':
-                    dataframe_state.df_output = args[0]
-
-                # Terminate provenance capture if it's disabled
-                if not self.__dataframe_tracking:
-                    
-                    self.__prepare_for_next_operation(...)
-                    
-                    if result is None:
-                        return result
-                    else:
-                        return self.create_tracked_dataframe(result, tracker_id=tracker_id)
-
-                self.global_state.operation_number += 1
-
-                dataframe_state.update_hash_df_output()
-                dataframe_state.update_hash_df_output_common_index()
-
-                # Handle the case where the invoked function is 'merge' (capture of join)
-                if f.__name__ == 'merge':
-                    
-                    right_df_input = calculate_right_df(args, kwargs)
-
-                    on = calculate_on(args, kwargs)
-                    left_on = calculate_left_on(args, kwargs)
-                    right_on = calculate_right_on(args, kwargs)
-                    suffixes = calculate_suffixes(kwargs)
-
-                    if on is not None:
-                        left_on = on
-                        right_on = on
-
-                    if kwargs['how'] == 'cross':
-                        left_on = set()
-                        right_on = set()
-
-                    # Retrieve the dataframe state for right_df_input
-                    dataframe_state_right = self.global_state.dataframes_to_state[right_df_input.tracker_id]
-
-                    dataframe_state.update_hash_row()
-                    dataframe_state_right.update_hash_row()
-
-                    # Capture provenance related to the join operation.
-                    get_prov_join(...)
-                else:
-                    feature_mapping = get_prov_feature_rename(...)
-
-                    get_prov_space_transformation(...)
-
-                    get_prov_value_change(...)
-
-                if not self.global_state.current_activities:
-                    get_prov_no_change(...)
-
-                self.__prepare_for_next_operation(...)
-
-
-            if isinstance(result, pd.DataFrame):
-                return self.create_tracked_dataframe(result, tracker_id=tracker_id)
-            else:
-                return result
-
-    return wrap
-```
+- Retrieve the dataframe state from the global collection using `tracker_id`.
+- If `f` is a function:
+    1. If `f` is `merge`, add `indicator` to kwargs.
+    2. Execute the function `f` with the provided arguments.
+    3. If the calling function is already in the dataframe, return the result.
+    4. Set the output dataframe state.
+    5. If the result is a dataframe or null:
+        - If the result is null, restore the output dataframe.
+        - If `f` is `__setitem__`, the output dataframe is the first argument.
+        - If dataframe tracking is disabled, perform necessary operations and return the result.
+        - Increment the global operation number.
+        - Update the hashes of the output dataframe and common input dataframe.
+        - If `f` is `merge`, calculate the right dataframe inputs and handle the join.
+        - Otherwise, obtain **feature mapping**, **space transformation**, and **value changes**.
+        - If there are no current activities, handle no changes.
+        - Prepare for the next operation (save on neo4j, etc..).
+    6. If the result is a dataframe, create a new tracked dataframe.
+    7. Otherwise, return the result.
 
 # Provenance Capture Functions
 
