@@ -2,79 +2,24 @@ This pseudocode outlines the process of capturing provenance information for bot
 
 ### Pseudocode
 
-```python
-def get_prov_value_change(tracker, dataframe_state: DataFrameState, extra_used_features: set = None)
-    """
-    """
-    Captures the provenance related to a change in the values of the DataFrame.
-    The type of generated activity can be of two types:
-    Value Transformation: generic case.
-    Imputation: the DataFrame column has undergone a replacement of null values.
+1. Initialize data structures.
+2. Determine common columns.
 
-    :param tracker: Provenance Tracker
-    :param dataframe_state: Input and output DataFrame state.
-    :param extra_used_features: Extra features used in the input. Indicates additional features that contribute to the generation of new entities.
-    :return: None
-    """
-
-    df_input = dataframe_state.df_input_copy
-    df_output = dataframe_state.df_output
-
-    # Determine common columns
-    int_columns = df_output.columns.intersection(df_input.columns)
-
-    imp_cols = set()
-    trans_cols = set()
-
-    if extra_used_features is None:
-        used_features = set()
-
-    for index in df_output.index:
-
-        for col_name in int_columns:
-
-            new_value = df_output[i][col]
-
-            used_entity = dataframe_state.index_col_to_input_entities[index, col_name]
-
-            if used_entity is None:
-                continue
-
-            old_value = used_entity['value']
-
-            if new_value != old_value:
+3. For each index in the output dataframe:
+    1. For each common column name:
+        1. Get new_value from the output dataframe.
+        2. Get previous used entity and old value from the same dataframe cell.
+        
+        3. If new value is not equal to old value:
+            - If old value is null:
+                - Imputation case.
+            - Else:
+                - Value change case.
                 
-                if old_value is None: # Imputation case
-                    imp_cols.add(col_name)
-                else: # Value change case
-                    trans_cols.add(col_name)
+            - Create the new entity.
+            - Replace the new entity in the coordinates where the old one was present.
+            - Create a derivation between the newly created entity and the used_entity.
 
-                entity = tracker.global_state.create_entity(...)
+> If a specific entry has been imputed, the corresponding column has been added to the imputed columns. If that same column is not present in the value transformation columns, it means that all entries for that specific feature have been imputed.
 
-                # Replace the new entity in the coordinates where the old one was present.
-                dataframe_state.index_col_to_input_entities[(index, col_name)] = entity
-                
-                # Create a derivation between the newly created entity and the used_entity
-                tracker.global_state.create_derivation(entity, used_entity)
-
-                # Extra features to add
-                for used_feature in used_features:
-
-                    used_entity = dataframe_state.index_col_to_input_entities[(index, col_name)]
-
-                    if used_entity is None:
-                        continue
-
-                    tracker.global_state.create_derivation(entity, used_entity)
-
-    # If a specific entry has been imputed, the corresponding column has been added to imp_cols earlier.
-    # If the same column is not present in trans_cols, it means that all entries for that specific feature have been imputed.
-    imp_cols = imp_cols.difference(trans_cols)
-
-    if len(imp_cols) > 0: 
-        act_id = tracker.global_state.create_activity(function_name="Imputation", other_parameters=...)
-        tracker.global_state.create_relation(act_id=act_id, other_parameters=...)
-    if len(trans_cols) > 0:
-        act_id = tracker.global_state.create_activity(function_name="Value Transformation", other_parameters=...)
-        tracker.global_state.create_relation(act_id=act_id, other_parameters=...)
-```
+5. Create the activity and the corresponding relation only if entities were generated and used.
